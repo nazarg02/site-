@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indicators — Kenpachi Trades</title>
+  <link rel="stylesheet" href="syle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">K</div>
+        Kenpachi <span>Trades</span>
+      </a>
+      <nav class="nav-links">
+        <a href="prop-firms.html">Prop Firms</a>
+        <a href="indicators.html" class="active">Indicators</a>
+        <a href="quarterly-theory.html">Quarterly Theory</a>
+        <a href="premium.html" class="nav-cta">Premium Access</a>
+      </nav>
+      <button class="burger" id="burger">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="prop-firms.html">Prop Firms</a>
+      <a href="indicators.html">Indicators</a>
+      <a href="quarterly-theory.html">Quarterly Theory</a>
+      <a href="premium.html">Premium Access</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="label">TradingView — Pine Script</div>
+        <h2>Kenpachi <em>Indicators</em></h2>
+        <p>Built specifically for Smart Money and Quarterly Theory traders. Works on any asset, any timeframe.</p>
+      </div>
+
+      <div class="indicators-grid">
+
+        <div class="ind-card">
+          <div class="ind-num">01 / Session Map</div>
+          <h3>Kenpachi Session Map</h3>
+          <p>Draws clean session boxes for Asia, London, and New York. Automatically marks session highs and lows — essential for identifying liquidity pools before the London and NY opens.</p>
+          <div class="ind-tags"><span>Sessions</span><span>Smart Money</span><span>Liquidity</span></div>
+          <a href="premium.html" class="btn btn-ghost btn-sm">Get Access</a>
+        </div>
+
+        <div class="ind-card">
+          <div class="ind-num">02 / QT Killzones</div>
+          <h3>QT Killzone Highlighter</h3>
+          <p>Shades QT killzone windows in real time. Highlights London Open, NY Open, and mid-session transition zones with configurable colors and transparency. Built around Quarterly Theory time cycles.</p>
+          <div class="ind-tags"><span>QT</span><span>Killzones</span><span>Time Cycles</span></div>
+          <a href="premium.html" class="btn btn-ghost btn-sm">Get Access</a>
+        </div>
+
+        <div class="ind-card">
+          <div class="ind-num">03 / Displacement</div>
+          <h3>Displacement Detector</h3>
+          <p>Detects displacement candles in real time and automatically marks the resulting Fair Value Gap and potential order block zone. Filters by minimum body size to avoid noise on lower timeframes.</p>
+          <div class="ind-tags"><span>ICT</span><span>Order Blocks</span><span>FVG</span></div>
+          <a href="premium.html" class="btn btn-ghost btn-sm">Get Access</a>
+        </div>
+
+        <div class="ind-card">
+          <div class="ind-num">04 / Liquidity</div>
+          <h3>Liquidity Sweeper</h3>
+          <p>Identifies equal highs and equal lows, BSL/SSL pools, and marks when price sweeps through them. Alerts on sweep + reversal confluence, giving you a heads-up for potential reversals.</p>
+          <div class="ind-tags"><span>Liquidity</span><span>Smart Money</span><span>Alerts</span></div>
+          <a href="premium.html" class="btn btn-ghost btn-sm">Get Access</a>
+        </div>
+
+      </div>
+
+      <!-- ACCESS BANNER -->
+      <div style="margin-top:48px; background:linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%); border:1px solid var(--border); border-radius:var(--radius-lg); padding:40px; display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap;">
+        <div>
+          <div class="label">Premium Required</div>
+          <h3 style="font-size:1.4rem; margin-bottom:8px;">Get All 4 Indicators</h3>
+          <p style="color:var(--text-dim); font-size:0.9rem; max-width:400px;">All indicators are available exclusively to Premium and Elite members. Includes lifetime updates and setup support via Discord.</p>
+        </div>
+        <a href="premium.html" class="btn btn-primary" style="flex-shrink:0;">View Premium Plans</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <div class="footer-copy">© 2025 Kenpachi Trades. All rights reserved.</div>
+      <div class="footer-disclaimer">Trading involves significant risk. Educational content only.</div>
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+</body>
+</html>

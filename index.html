@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kenpachi Trades</title>
+  <link rel="stylesheet" href="syle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-ring"></div>
+        Kenpachi Trades
+      </a>
+      <nav class="nav-links">
+        <a href="prop-firms.html">Save On Prop Firms</a>
+        <a href="indicators.html">Indicator</a>
+        <a href="premium.html">Premium Access</a>
+      </nav>
+      <button class="burger" id="burger">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="prop-firms.html">Save On Prop Firms</a>
+      <a href="indicators.html">Indicator</a>
+      <a href="premium.html">Premium Access</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="home-main">
+
+    <section class="home-hero">
+
+      <!-- LEFT: Slideshow -->
+      <div class="hero-video-wrap">
+        <div class="slideshow">
+          <div class="slides">
+            <img class="slide" src="images/slide1.jpg" alt="ESPADA Premium Access" />
+            <!-- Add more: <img class="slide" src="slide2.jpg" alt="" /> -->
+          </div>
+          <button class="slide-btn prev" id="prev">&#8249;</button>
+          <button class="slide-btn next" id="next">&#8250;</button>
+          <div class="slide-dots" id="dots">
+            <span class="dot active"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Profile -->
+      <div class="hero-profile">
+        <div class="profile-avatar">
+          <!-- Replace with your actual avatar image -->
+          <img src="images/avatar.png" alt="Kenpachi_QT" onerror="this.style.display='none';this.parentNode.classList.add('avatar-placeholder')" />
+        </div>
+        <div class="profile-name">Kenpachi_QT <span class="verified">✓</span></div>
+        <div class="profile-handle">@Kenpachi_QT</div>
+      </div>
+
+    </section>
+
+    <!-- CTA + APPLY aligned under slideshow -->
+    <div class="home-below reveal">
+      <div class="home-below-left">
+        <a href="premium.html" class="btn btn-primary btn-cta">Get Premium Access Now</a>
+        <div class="apply-block">
+          <span class="apply-label">Limited Spots</span>
+          <h2 class="apply-title">Apply For 1v1 Studies</h2>
+          <p class="apply-sub">Enter your email and we'll reach out to schedule your session.</p>
+          <form class="apply-form" onsubmit="return false;">
+            <input type="email" class="apply-input" placeholder="Your email address" />
+            <button type="submit" class="btn">Apply</button>
+          </form>
+        </div>
+      </div>
+      <div class="home-below-right"></div>
+    </div>
+
+    <!-- REVIEWS ROW -->
+    <section class="home-reviews reveal reveal-delay-2">
+      <div class="reviews-track">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Best QT content I've found. Got funded on my first attempt after studying here."</p>
+          <div class="review-author">— Alex M.</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"The indicators are insane. Session map alone is worth the premium price."</p>
+          <div class="review-author">— James R.</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Saved 20% on TFT with the discount code. The review was spot on."</p>
+          <div class="review-author">— Sofia K.</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Quarterly Theory guide is better than any paid course I've taken. Respect."</p>
+          <div class="review-author">— Daniel T.</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"1v1 session changed my whole perspective on trade management. Worth every penny."</p>
+          <div class="review-author">— Maria L.</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Went from blowing challenges to passing on first try. The killzone indicator is gold."</p>
+          <div class="review-author">— Chris P.</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Clear, no-fluff education. Kenpachi actually trades — you can tell by the content."</p>
+          <div class="review-author">— Lena V.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <div class="footer-copy">© 2025 Kenpachi Trades. All rights reserved.</div>
+      <div class="footer-disclaimer">Trading involves significant risk. Educational content only. Affiliate links may be present.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav burger
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Slideshow
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dots');
+    let current = 0;
+
+    // Build dots
+    dotsContainer.innerHTML = '';
+    slides.forEach((_, i) => {
+      const d = document.createElement('span');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(d);
+    });
+
+    function goTo(n) {
+      slides[current].classList.remove('active');
+      dotsContainer.children[current].classList.remove('active');
+      current = (n + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dotsContainer.children[current].classList.add('active');
+    }
+
+    document.getElementById('prev').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('next').addEventListener('click', () => goTo(current + 1));
+
+    // Auto-advance every 4s
+    if (slides.length > 1) setInterval(() => goTo(current + 1), 4000);
+  </script>
+</body>
+</html>
